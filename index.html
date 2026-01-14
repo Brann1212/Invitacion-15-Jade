@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis 15 Años - Jade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Alineación arriba para permitir scroll */
+            min-height: 100vh;
+            color: #fff;
+            
+            /* CORRECCIÓN DEL SCROLL: */
+            overflow-x: hidden; /* Oculta solo el scroll horizontal */
+            overflow-y: auto;   /* Permite bajar para ver el contenido */
+        }
+
+        /* --- FONDO --- */
+        .bg-video {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('fondo.gif');
+            background-size: cover;
+            background-position: center;
+            z-index: -10;
+            opacity: 0.8; 
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: -5;
+        }
+
+        /* --- TARJETA PRINCIPAL --- */
+        .card {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            width: 90%; max-width: 420px;
+            padding: 40px 20px;
+            border-radius: 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 60px rgba(0,0,0,0.8);
+            
+            /* Márgenes para dar espacio al scroll */
+            margin-top: 80px; 
+            margin-bottom: 50px;
+            
+            z-index: 10; 
+        }
+
+        /* --- BOLA DE DISCO --- */
+        .disco-ball {
+            position: absolute;
+            top: -75px; left: 50%; transform: translateX(-50%);
+            width: 160px;
+            z-index: 20;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.7));
+            animation: swing 4s ease-in-out infinite alternate;
+        }
+
+        /* --- GLOBOS FLOTANTES ANIMADOS --- */
+        .balloon-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; 
+            z-index: 1; 
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px; 
+            opacity: 0.9;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+        }
+
+        /* Animación de subida con zig-zag */
+        @keyframes flyUp {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-120vh) translateX(20px) rotate(10deg); opacity: 1; }
+        }
+        
+        @keyframes flyUpReverse {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-120vh) translateX(-20px) rotate(-10deg); opacity: 1; }
+        }
+
+        /* CONFIGURACIÓN DE CADA GLOBO */
+        .b1 { left: 5%; width: 100px; animation: flyUp 15s linear infinite; z-index: 5; animation-delay: 0s; }
+        .b2 { right: 10%; width: 120px; animation: flyUpReverse 18s linear infinite; z-index: 5; animation-delay: 5s; }
+        .b3 { left: 20%; width: 70px; animation: flyUp 12s linear infinite; z-index: 2; animation-delay: 2s; opacity: 0.7; }
+        .b4 { right: -20px; width: 180px; animation: flyUp 20s linear infinite; z-index: 15; filter: blur(2px); animation-delay: 8s; }
+        .b5 { left: -30px; width: 150px; animation: flyUpReverse 22s linear infinite; z-index: 5; animation-delay: 12s; }
+        .b6 { right: 30%; width: 50px; animation: flyUp 25s linear infinite; z-index: 1; opacity: 0.5; animation-delay: 1s; }
+
+
+        /* --- ESTILOS DE TEXTO --- */
+        .mis-title { font-family: 'Great Vibes', cursive; font-size: 3.5rem; margin: 0; color: #fff; text-shadow: 0 0 10px #fff; line-height: 0.8; }
+        
+        .number-15 {
+            font-family: 'Cinzel', serif; font-size: 8rem; line-height: 1; margin: 10px 0;
+            background: linear-gradient(to bottom, #fff 0%, #444 50%, #fff 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 0px #222); font-weight: bold;
+        }
+
+        .te-espero { font-family: 'Great Vibes', cursive; font-size: 2rem; margin-top: -10px; color: #ddd; }
+
+        /* --- CONTADOR --- */
+        .countdown {
+            display: flex; justify-content: center; gap: 8px; margin: 30px 0;
+            background: rgba(255,255,255,0.08); padding: 15px 10px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.15);
+        }
+        .time-box { text-align: center; width: 55px; }
+        .time-val { font-size: 1.4rem; font-weight: bold; font-family: 'Cinzel', serif; display: block; color: #fff; }
+        .time-label { font-size: 0.55rem; text-transform: uppercase; color: #aaa; margin-top: 3px;}
+        .separator { font-size: 1.4rem; margin-top: 0; color: #777; }
+
+        /* --- INFO --- */
+        .info-title { font-family: 'Great Vibes', cursive; font-size: 2rem; margin-bottom: 5px; color: #fff;}
+        .info-text { font-size: 1rem; color: #eee; margin: 0; line-height: 1.4; text-transform: uppercase; letter-spacing: 1px;}
+        .icon-box { font-size: 1.8rem; margin: 20px 0 10px; color: #ccc; }
+        
+        hr { border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 25px 0; }
+
+        /* --- BOTONES --- */
+        .btn {
+            display: block; width: 100%; padding: 15px 0; margin: 12px 0;
+            border-radius: 50px; text-decoration: none; font-weight: bold; text-transform: uppercase;
+            font-size: 0.85rem; transition: 0.3s; letter-spacing: 1px;
+        }
+        .btn-wsp { background: #25D366; color: white; box-shadow: 0 0 15px rgba(37,211,102,0.3); }
+        .btn-map { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.5); }
+        .btn:hover { transform: scale(1.02); filter: brightness(1.1); }
+
+        @keyframes swing { 0% { transform: translateX(-50%) rotate(-5deg); } 100% { transform: translateX(-50%) rotate(5deg); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-video"></div>
+    <div class="overlay"></div>
+
+    <div class="balloon-container">
+        <img src="globo.png" class="balloon b1" alt="Globo">
+        <img src="globo.png" class="balloon b2" alt="Globo">
+        <img src="globo.png" class="balloon b3" alt="Globo">
+        <img src="globo.png" class="balloon b4" alt="Globo">
+        <img src="globo.png" class="balloon b5" alt="Globo">
+        <img src="globo.png" class="balloon b6" alt="Globo">
+    </div>
+
+    <div class="card animate__animated animate__fadeInUp">
+        
+        <img src="disco.png" class="disco-ball" alt="Disco">
+
+        <div style="margin-top: 30px;">
+            <p class="mis-title">Mis</p>
+            <div class="number-15">15</div>
+            <p class="te-espero">Te espero en...</p>
+        </div>
+
+        <div class="countdown" id="countdown">
+            <div class="time-box"><span class="time-val" id="days">00</span><span class="time-label">DÍAS</span></div>
+            <div class="separator">:</div>
+            <div class="time-box"><span class="time-val" id="hours">00</span><span class="time-label">HS</span></div>
+            <div class="separator">:</div>
+            <div class="time-box"><span class="time-val" id="minutes">00</span><span class="time-label">MIN</span></div>
+            <div class="separator">:</div>
+            <div class="time-box"><span class="time-val" id="seconds">00</span><span class="time-label">SEG</span></div>
+        </div>
+
+        <hr>
+
+        <div class="animate__animated animate__fadeIn animate__delay-1s">
+            <p class="info-text" style="font-weight: bold; font-size: 1.2rem;">"Centro Castilla"</p>
+            <p class="info-text" style="font-size: 0.9rem;">Pago Largo 199</p>
+            <i class="fas fa-map-marker-alt icon-box"></i>
+        </div>
+
+        <hr>
+
+        <div class="animate__animated animate__fadeIn animate__delay-1s">
+            <i class="far fa-clock icon-box" style="margin-top:0;"></i>
+            <p class="info-text" style="font-size: 1.4rem;">21:00 hs</p>
+            <p class="info-title" style="font-size: 1.4rem;">Se puntual!!!</p>
+        </div>
+
+        <hr>
+
+        <div class="animate__animated animate__fadeIn animate__delay-1s">
+            <p class="info-title">Dress Code</p>
+            <p class="info-text">Elegante - Sport</p>
+        </div>
+
+        <hr>
+
+        <div class="animate__animated animate__fadeIn animate__delay-2s">
+            <i class="fas fa-gift icon-box"></i>
+            <p class="mis-title" style="font-size: 2rem;">Te dejo mi alias...</p>
+            
+            <div style="background: white; color: black; padding: 12px; border-radius: 10px; margin: 15px 0; font-weight: bold; font-size: 1.3rem; letter-spacing: 1px;">
+                Jade15vil
+            </div>
+            
+            <p class="mis-title" style="font-size: 1.5rem;">También encontrarás</p>
+            <i class="fas fa-envelope icon-box" style="font-size: 1.5rem; margin-top:5px;"></i>
+        </div>
+
+        <hr>
+
+        <div style="margin-bottom: 20px;">
+            <p class="info-title" style="font-size: 2rem;">Confirma tu presencia!!!</p>
+            <p class="info-text" style="font-size: 0.8rem;">Hasta el 30 de junio!</p>
+            
+            <a href="https://wa.me/5493416056608?text=Hola%20Jade!%20Confirmo%20mi%20asistencia%20a%20tus%2015" class="btn btn-wsp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Enviar WhatsApp
+            </a>
+
+            <a href="https://maps.app.goo.gl/aQXteaY7En1uDJiSA" class="btn btn-map" target="_blank">
+                <i class="fas fa-location-dot"></i> Ver Mapa
+            </a>
+        </div>
+        
+        <p class="mis-title" style="font-size: 3rem; margin-top: 30px;">Jade</p>
+
+    </div>
+
+    <script>
+        // CONFIGURAR FECHA: Año, Mes (Septiembre=8), Día, Hora
+        const partyDate = new Date(2026, 8, 12, 21, 0, 0).getTime(); 
+
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = partyDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = String(days).padStart(2, '0');
+            document.getElementById("hours").innerHTML = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerHTML = String(seconds).padStart(2, '0');
+        }, 1000);
+    </script>
+</body>
+</html>
